@@ -9,53 +9,121 @@ This repository is generated automatically from our live open index ([`data.json
 | Signal | Providers | Share |
 |---|---:|---:|
 | Active Verified Vendors | **30** | 100% |
-| No-NDA Public Samples | **0** | 0% |
-| Security / Trust Disclosures | **17** | 57% |
-| Paid Pilots Disclosed | **0** | 0% |
-| Public Pricing | **2** | 7% |
+| No-NDA Public Samples | **20** | 67% |
+| Compliance Certifications Disclosed | **17** | 57% |
+| Off-the-Shelf (OTS) Catalog | **16** | 53% |
 | Actively License Company Archives | **8** | 27% |
+| Paid Pilots Disclosed | **2** | 7% |
+| Public Pricing | **2** | 7% |
 
-
+_Latest verified catalog update: **2026-12-11**._
 
 ## Contents
 
+- [RLHF & Post-Training](#rlhf-post-training) (5)
+- [Physical AI & Robotics](#physical-ai-robotics) (3)
+- [RL Environments & Agents](#rl-environments) (3)
+- [3D Simulation, CAD & Spatial](#3d-simulation-spatial) (4)
+- [Healthcare, Bio & Science](#healthcare-bio-ai) (3)
+- [Enterprise & Licensed Data](#enterprise-licensed-data) (4)
+- [Evals, Audio & Creative](#evals-audio-creative) (3)
+- [Synthetic Data](#synthetic-data) (5)
 - [Comparisons & Guides](#comparisons--guides)
 - [Machine-Readable Exports & Contributing](#machine-readable-exports--contributing)
 
-## Other Providers
+<a id="rlhf-post-training"></a>
+## RLHF & Post-Training
 
-| Vendor | Focus | Samples | Pricing | Paid Pilot | Compliance |
+Browse full filterable profiles in [RLHF & Post-Training →](https://www.aidatavendors.com/categories/rlhf-post-training)
+
+| Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |
 |---|---|---:|---|---|---|
-| [**Tonic.ai**](https://www.aidatavendors.com/vendors/tonic-ai) |  | — | Public (Self-Serve) | Ask | SOC 2 Type II, HIPAA, GDPR |
-| [**Abundant**](https://www.aidatavendors.com/vendors/abundant) |  | — | Quote-only | Ask | SOC 2 (Pending) |
-| [**AfterQuery**](https://www.aidatavendors.com/vendors/afterquery) |  | — | Quote-only | Ask | SOC 2 Type II, ISO 27001 |
-| [**Appen**](https://www.aidatavendors.com/vendors/appen) |  | — | Quote-only | Ask | SOC 2 Type II, ISO 27001, HIPAA +1 |
-| [**Arena**](https://www.aidatavendors.com/vendors/arena) |  | — | Quote-only | Ask | GDPR |
-| [**Arga Labs**](https://www.aidatavendors.com/vendors/arga-labs) |  | — | Quote-only | Ask | SOC 2 (Pending) |
-| [**Centaur AI**](https://www.aidatavendors.com/vendors/centaur-ai) |  | — | Quote-only | Ask | SOC 2 Type II, HIPAA |
-| [**Centific**](https://www.aidatavendors.com/vendors/centific) |  | — | Quote-only | Ask | ISO 27001, HIPAA, GDPR |
-| [**Claru**](https://www.aidatavendors.com/vendors/claru) |  | — | Quote-only | Ask | SOC 2 Type II, GDPR |
-| [**DataCebo**](https://www.aidatavendors.com/vendors/datacebo) |  | — | Public (Self-Serve) | Ask | — |
-| [**Labelbox**](https://www.aidatavendors.com/vendors/labelbox) |  | — | Quote-only | Ask | SOC 2 Type II, ISO 27001, HIPAA +1 |
-| [**Mercor**](https://www.aidatavendors.com/vendors/mercor) |  | — | Quote-only | Ask | SOC 2 Type II |
-| [**micro1**](https://www.aidatavendors.com/vendors/micro1) |  | — | Quote-only | Ask | SOC 2 Type I, ISO 27001 |
-| [**Scale AI**](https://www.aidatavendors.com/vendors/scale-ai) |  | — | Quote-only | Ask | SOC 2 Type II, ISO 27001, FedRAMP +1 |
-| [**Snorkel AI**](https://www.aidatavendors.com/vendors/snorkel-ai) |  | — | Quote-only | Ask | SOC 2 Type II, HIPAA |
-| [**Synthesized**](https://www.aidatavendors.com/vendors/synthesized) |  | — | Quote-only | Ask | SOC 2 (Pending), GDPR |
-| [**Syntho**](https://www.aidatavendors.com/vendors/syntho) |  | — | Quote-only | Ask | GDPR |
-| [**Turing**](https://www.aidatavendors.com/vendors/turing) |  | — | Quote-only | Ask | SOC 2 Type II |
-| [**Alterra Labs**](https://www.aidatavendors.com/vendors/alterra-labs) |  | — | Quote-only | Ask | — |
-| [**Applied Intuition**](https://www.aidatavendors.com/vendors/applied-intuition) |  | — | Quote-only | Ask | — |
-| [**Besimple AI**](https://www.aidatavendors.com/vendors/besimple-ai) |  | — | Quote-only | Ask | — |
-| [**Betterdata**](https://www.aidatavendors.com/vendors/betterdata) |  | — | Quote-only | Ask | — |
-| [**Bifrost AI**](https://www.aidatavendors.com/vendors/bifrost-ai) |  | — | Quote-only | Ask | — |
-| [**BioStack Platforms**](https://www.aidatavendors.com/vendors/biostack-platforms) |  | — | Quote-only | Ask | — |
-| [**Build AI**](https://www.aidatavendors.com/vendors/build-ai) |  | — | Quote-only | Ask | — |
-| [**Contra Labs**](https://www.aidatavendors.com/vendors/contra-labs) |  | — | Quote-only | Ask | — |
-| [**Lightwheel AI**](https://www.aidatavendors.com/vendors/lightwheel-ai) |  | — | Quote-only | Ask | — |
-| [**Mecka**](https://www.aidatavendors.com/vendors/mecka) |  | — | Quote-only | Ask | — |
-| [**Parallel Domain**](https://www.aidatavendors.com/vendors/parallel-domain) |  | — | Quote-only | Ask | — |
-| [**Surge AI**](https://www.aidatavendors.com/vendors/surge-ai) |  | — | Quote-only | Ask | — |
+| [**Scale AI**](https://www.aidatavendors.com/vendors/scale-ai) | RLHF & Human Data, RL Environments, Evals & Benchmarks · Coding & SWE, Enterprise Workflows | 2 | Quote-only | Ask | SOC 2 Type II, ISO 27001, FedRAMP +1 |
+| [**Surge AI**](https://www.aidatavendors.com/vendors/surge-ai) | RLHF & Human Data, RL Environments, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | 1 | Quote-only | Yes | — |
+| [**Mercor**](https://www.aidatavendors.com/vendors/mercor) | RLHF & Human Data, RL Environments, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | — | Quote-only | Ask | SOC 2 Type II |
+| [**micro1**](https://www.aidatavendors.com/vendors/micro1) | RLHF & Human Data, RL Environments, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | — | Quote-only | Ask | SOC 2 Type I, ISO 27001 |
+| [**Turing**](https://www.aidatavendors.com/vendors/turing) | RLHF & Human Data, RL Environments, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | — | Quote-only | Ask | SOC 2 Type II |
+
+<a id="physical-ai-robotics"></a>
+## Physical AI & Robotics
+
+Browse full filterable profiles in [Physical AI & Robotics →](https://www.aidatavendors.com/categories/physical-ai-robotics)
+
+| Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |
+|---|---|---:|---|---|---|
+| [**Claru**](https://www.aidatavendors.com/vendors/claru) | RLHF & Human Data, Off-the-Shelf Datasets, Data Annotation · Robotics & Physical AI, CAD & 3D Spatial | 2 | Quote-only | Ask | SOC 2 Type II, GDPR |
+| [**Build AI**](https://www.aidatavendors.com/vendors/build-ai) | RLHF & Human Data, Off-the-Shelf Datasets · Robotics & Physical AI | 2 | Quote-only | Ask | — |
+| [**Mecka**](https://www.aidatavendors.com/vendors/mecka) | RLHF & Human Data, Off-the-Shelf Datasets, Evals & Benchmarks · Robotics & Physical AI, CAD & 3D Spatial | — | Quote-only | Ask | — |
+
+<a id="rl-environments"></a>
+## RL Environments & Agents
+
+Browse full filterable profiles in [RL Environments & Agents →](https://www.aidatavendors.com/categories/rl-environments)
+
+| Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |
+|---|---|---:|---|---|---|
+| [**Abundant**](https://www.aidatavendors.com/vendors/abundant) | RL Environments, Evals & Benchmarks, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | 3 | Quote-only | Ask | SOC 2 (Pending) |
+| [**AfterQuery**](https://www.aidatavendors.com/vendors/afterquery) | RL Environments, RLHF & Human Data, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | 3 | Quote-only | Ask | SOC 2 Type II, ISO 27001 |
+| [**Arga Labs**](https://www.aidatavendors.com/vendors/arga-labs) | RL Environments, Evals & Benchmarks, Simulation & Synthetic · Enterprise Workflows, Coding & SWE | 2 | Quote-only | Ask | SOC 2 (Pending) |
+
+<a id="3d-simulation-spatial"></a>
+## 3D Simulation, CAD & Spatial
+
+Browse full filterable profiles in [3D Simulation, CAD & Spatial →](https://www.aidatavendors.com/categories/3d-simulation-spatial)
+
+| Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |
+|---|---|---:|---|---|---|
+| [**Lightwheel AI**](https://www.aidatavendors.com/vendors/lightwheel-ai) | Simulation & Synthetic, RL Environments, Off-the-Shelf Datasets · CAD & 3D Spatial, Robotics & Physical AI | 2 | Quote-only | Ask | — |
+| [**Applied Intuition**](https://www.aidatavendors.com/vendors/applied-intuition) | Simulation & Synthetic, RL Environments, Off-the-Shelf Datasets · CAD & 3D Spatial, Robotics & Physical AI | — | Quote-only | Ask | — |
+| [**Bifrost AI**](https://www.aidatavendors.com/vendors/bifrost-ai) | Simulation & Synthetic, Evals & Benchmarks · CAD & 3D Spatial, Robotics & Physical AI | — | Quote-only | Ask | — |
+| [**Parallel Domain**](https://www.aidatavendors.com/vendors/parallel-domain) | Simulation & Synthetic, Evals & Benchmarks · CAD & 3D Spatial, Robotics & Physical AI | — | Quote-only | Ask | — |
+
+<a id="healthcare-bio-ai"></a>
+## Healthcare, Bio & Science
+
+Browse full filterable profiles in [Healthcare, Bio & Science →](https://www.aidatavendors.com/categories/healthcare-bio-ai)
+
+| Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |
+|---|---|---:|---|---|---|
+| [**Centaur AI**](https://www.aidatavendors.com/vendors/centaur-ai) | Data Annotation, RLHF & Human Data, Off-the-Shelf Datasets · Healthcare & Medical, Biotech & Science | 2 | Quote-only | Ask | SOC 2 Type II, HIPAA |
+| [**BioStack Platforms**](https://www.aidatavendors.com/vendors/biostack-platforms) | RL Environments, Off-the-Shelf Datasets, Evals & Benchmarks · Healthcare & Medical, Biotech & Science | 1 | Quote-only | Ask | — |
+| [**Alterra Labs**](https://www.aidatavendors.com/vendors/alterra-labs) | RL Environments, Simulation & Synthetic, RLHF & Human Data · Healthcare & Medical, Biotech & Science | — | Quote-only | Ask | — |
+
+<a id="enterprise-licensed-data"></a>
+## Enterprise & Licensed Data
+
+Browse full filterable profiles in [Enterprise & Licensed Data →](https://www.aidatavendors.com/categories/enterprise-licensed-data)
+
+| Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |
+|---|---|---:|---|---|---|
+| [**Appen**](https://www.aidatavendors.com/vendors/appen) | Off-the-Shelf Datasets, RLHF & Human Data, RL Environments · Coding & SWE, Enterprise Workflows | 3 | Quote-only | Ask | SOC 2 Type II, ISO 27001, HIPAA +1 |
+| [**Centific**](https://www.aidatavendors.com/vendors/centific) | Off-the-Shelf Datasets, Data Annotation, RL Environments · Enterprise Workflows, Robotics & Physical AI | 2 | Quote-only | Ask | ISO 27001, HIPAA, GDPR |
+| [**Snorkel AI**](https://www.aidatavendors.com/vendors/snorkel-ai) | RLHF & Human Data, RL Environments, Evals & Benchmarks · Coding & SWE, Enterprise Workflows | 1 | Quote-only | Ask | SOC 2 Type II, HIPAA |
+| [**Labelbox**](https://www.aidatavendors.com/vendors/labelbox) | RLHF & Human Data, RL Environments, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | — | Quote-only | Ask | SOC 2 Type II, ISO 27001, HIPAA +1 |
+
+<a id="evals-audio-creative"></a>
+## Evals, Audio & Creative
+
+Browse full filterable profiles in [Evals, Audio & Creative →](https://www.aidatavendors.com/categories/evals-audio-creative)
+
+| Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |
+|---|---|---:|---|---|---|
+| [**Arena**](https://www.aidatavendors.com/vendors/arena) | Evals & Benchmarks, RLHF & Human Data · Coding & SWE, Healthcare & Medical | 3 | Quote-only | Ask | GDPR |
+| [**Besimple AI**](https://www.aidatavendors.com/vendors/besimple-ai) | RLHF & Human Data, Off-the-Shelf Datasets, Evals & Benchmarks · Audio, Speech & Creative, Healthcare & Medical | 3 | Quote-only | Ask | — |
+| [**Contra Labs**](https://www.aidatavendors.com/vendors/contra-labs) | RLHF & Human Data, Evals & Benchmarks, Off-the-Shelf Datasets · Audio, Speech & Creative | 3 | Quote-only | Ask | — |
+
+<a id="synthetic-data"></a>
+## Synthetic Data
+
+Browse full filterable profiles in [Synthetic Data →](https://www.aidatavendors.com/categories/synthetic-data)
+
+| Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |
+|---|---|---:|---|---|---|
+| [**Synthesized**](https://www.aidatavendors.com/vendors/synthesized) | Simulation & Synthetic, RL Environments · Enterprise Workflows, Finance & Legal | 3 | Quote-only | Yes | SOC 2 (Pending), GDPR |
+| [**Tonic.ai**](https://www.aidatavendors.com/vendors/tonic-ai) | Simulation & Synthetic, RL Environments, Evals & Benchmarks · Enterprise Workflows, Finance & Legal | 3 | Public (Fabricate Free ($0/mo) · Plus $29/mo) | Ask | SOC 2 Type II, HIPAA, GDPR |
+| [**DataCebo**](https://www.aidatavendors.com/vendors/datacebo) | Simulation & Synthetic, Evals & Benchmarks · Enterprise Workflows, Finance & Legal | 3 | Public (Community Free · Dev $500/user/mo + $1/1M cells) | Ask | — |
+| [**Betterdata**](https://www.aidatavendors.com/vendors/betterdata) | Simulation & Synthetic · Enterprise Workflows, Finance & Legal | 3 | Quote-only | Ask | — |
+| [**Syntho**](https://www.aidatavendors.com/vendors/syntho) | Simulation & Synthetic · Enterprise Workflows, Finance & Legal | — | Quote-only | Ask | GDPR |
 
 ## Comparisons & Guides
 
