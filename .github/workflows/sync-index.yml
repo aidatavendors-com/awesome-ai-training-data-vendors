@@ -1,0 +1,36 @@
+name: Sync Vendor Index
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # Every Monday at 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Generate README from live data.json
+        run: node scripts/sync-readme.mjs
+
+      - name: Commit updated README if changed
+        run: |
+          if git diff --quiet README.md; then
+            echo "No catalog changes detected."
+            exit 0
+          fi
+          git config user.name "aidatavendors-bot"
+          git config user.email "partners@aidatavendors.com"
+          git add README.md
+          git commit -m "chore: sync vendor index from aidatavendors.com"
+          git push
