@@ -16,6 +16,9 @@ const CATEGORIES = [
 ];
 
 const CATEGORY_SET = new Set(CATEGORIES.map((c) => c.slug));
+const CATEGORY_NAME_TO_SLUG = new Map(
+  CATEGORIES.map((c) => [c.name.toLowerCase(), c.slug])
+);
 
 function escapeCell(value) {
   return String(value ?? '')
@@ -28,53 +31,130 @@ function asArray(val) {
   return Array.isArray(val) ? val : [];
 }
 
+function hasPaidPilotSignal(raw) {
+  if (typeof raw.offersPaidPilot === 'boolean') return raw.offersPaidPilot;
+  if (typeof raw.paidPilot === 'boolean') return raw.paidPilot;
+  const str = String(raw.paidPilot ?? '').trim().toLowerCase();
+  if (!str) return false;
+  if (
+    str === 'no' ||
+    str.startsWith('ask') ||
+    str.startsWith('not ') ||
+    str === 'unknown' ||
+    str === 'none' ||
+    str === 'n/a' ||
+    str === '—' ||
+    str === '-'
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function resolveCoreCategory(raw) {
+  const directSlug = String(
+    raw.primarySpecialtySlug ?? raw.coreCategory ?? raw.core_category ?? ''
+  ).trim();
+  if (CATEGORY_SET.has(directSlug)) return directSlug;
+
+  const primaryName = String(raw.primarySpecialty ?? '').trim().toLowerCase();
+  if (CATEGORY_NAME_TO_SLUG.has(primaryName)) {
+    return CATEGORY_NAME_TO_SLUG.get(primaryName);
+  }
+
+  for (const item of asArray(raw.categories)) {
+    const slug = String(item).trim();
+    if (CATEGORY_SET.has(slug)) return slug;
+  }
+
+  for (const item of asArray(raw.specialties)) {
+    const slug = CATEGORY_NAME_TO_SLUG.get(String(item).trim().toLowerCase());
+    if (slug) return slug;
+  }
+
+  return 'other';
+}
+
+function buildFocusText(tagline, capabilities, domains) {
+  if (tagline) return tagline;
+  const parts = [];
+  if (capabilities.length > 0) parts.push(capabilities.slice(0, 3).join(', '));
+  if (domains.length > 0) parts.push(domains.slice(0, 2).join(', '));
+  return parts.join(' · ') || '—';
+}
+
 function normalizeVendor(raw) {
   const slug = String(raw.slug ?? '').trim();
   const name = String(raw.name ?? slug).trim();
-  const tagline = String(raw.tagline ?? raw.summary ?? raw.briefSummary ?? raw.brief_summary ?? '').trim();
-  const categories = asArray(raw.categories).map((c) => String(c).trim()).filter(Boolean);
-  const coreCategory = String(
-    raw.coreCategory ?? raw.core_category ?? categories[0] ?? 'other'
+  const profileUrl = String(raw.profileUrl ?? `${SITE_URL}/vendors/${slug}`).trim();
+  const tagline = String(
+    raw.tagline ?? raw.summary ?? raw.briefSummary ?? raw.brief_summary ?? ''
   ).trim();
 
-  const publicSamples = asArray(raw.publicSamples ?? raw.public_samples);
-  const samplesCount = Number.isFinite(Number(raw.samplesCount ?? raw.samples_count))
-    ? Number(raw.samplesCount ?? raw.samples_count)
-    : publicSamples.length;
+  const capabilities = asArray(raw.capabilities)
+    .map((c) => String(c).trim())
+    .filter(Boolean);
+  const domains = asArray(raw.domains)
+    .map((d) => String(d).trim())
+    .filter(Boolean);
+  const compliance = asArray(raw.compliance)
+    .map((c) => String(c).trim())
+    .filter(Boolean);
 
-  const compliance = asArray(raw.compliance).map((c) => String(c).trim()).filter(Boolean);
+  const rawSamplesCount =
+    raw.publicSamplesCount ?? raw.samplesCount ?? raw.samples_count;
+  const samplesCount = Number.isFinite(Number(rawSamplesCount))
+    ? Number(rawSamplesCount)
+    : asArray(raw.publicSamples ?? raw.public_samples).length;
+  const hasSamples = Boolean(raw.hasNoNdaSamples) || samplesCount > 0;
+
   const trustCenterUrl = raw.trustCenterUrl ?? raw.trust_center_url ?? null;
-  const pricingModel = String(raw.pricingModel ?? raw.pricing_model ?? 'Quote-only').trim();
-  const hasPublicPricing = Boolean(raw.hasPublicPricing ?? raw.has_public_pricing);
-  const startingPriceText = raw.startingPriceText ?? raw.starting_price_text ?? null;
-  const offersPaidPilot = Boolean(raw.offersPaidPilot ?? raw.offers_paid_pilot);
-  const buysCompanyData = Boolean(raw.buysCompanyData ?? raw.buys_company_data);
-  const lastVerifiedRaw = raw.lastVerifiedAt ?? raw.lastVerifiedAtIso ?? raw.last_verified_at ?? raw.updatedAt ?? raw.updated_at ?? null;
-
   const hasComplianceSignal = compliance.length > 0 || Boolean(trustCenterUrl);
+
+  const pricingModel = String(
+    raw.pricingModel ?? raw.pricing_model ?? 'Quote-only'
+  ).trim();
+  const hasPublicPricing = Boolean(
+    raw.hasPublicPricing ?? raw.has_public_pricing
+  );
+  const startingPrice =
+    raw.startingPrice ?? raw.startingPriceText ?? raw.starting_price_text ?? null;
+
+  const offersPaidPilot = hasPaidPilotSignal(raw);
+  const hasOtsCatalog = Boolean(raw.hasOtsCatalog ?? raw.has_ots_catalog);
+  const buysCompanyData = Boolean(raw.buysCompanyData ?? raw.buys_company_data);
+
+  const lastVerifiedRaw =
+    raw.lastVerifiedDate ??
+    raw.lastVerifiedAt ??
+    raw.lastVerifiedAtIso ??
+    raw.last_verified_at ??
+    raw.updatedAt ??
+    null;
+
   const transparencyScore =
     Number.isFinite(Number(raw.transparencyScore ?? raw.transparency_score))
       ? Number(raw.transparencyScore ?? raw.transparency_score)
       : Number(hasPublicPricing) +
-        Number(samplesCount > 0) +
+        Number(hasSamples) +
         Number(offersPaidPilot) +
         Number(hasComplianceSignal);
 
   return {
     slug,
     name,
-    tagline,
-    coreCategory: CATEGORY_SET.has(coreCategory)
-      ? coreCategory
-      : categories.find((c) => CATEGORY_SET.has(c)) ?? 'other',
-    categories,
+    profileUrl,
+    focus: buildFocusText(tagline, capabilities, domains),
+    coreCategory: resolveCoreCategory(raw),
     samplesCount,
+    hasSamples,
     compliance,
     hasComplianceSignal,
     pricingModel,
     hasPublicPricing,
-    startingPriceText,
+    startingPrice,
     offersPaidPilot,
+    hasOtsCatalog,
     buysCompanyData,
     transparencyScore,
     lastVerifiedRaw,
@@ -91,8 +171,8 @@ function extractVendorList(payload) {
 
 function formatPricingCell(v) {
   if (v.hasPublicPricing) {
-    return v.startingPriceText
-      ? `Public (${escapeCell(v.startingPriceText)})`
+    return v.startingPrice
+      ? `Public (${escapeCell(v.startingPrice)})`
       : `Public (${escapeCell(v.pricingModel)})`;
   }
   return escapeCell(v.pricingModel || 'Quote-only');
@@ -100,7 +180,9 @@ function formatPricingCell(v) {
 
 function formatComplianceCell(v) {
   if (v.compliance.length > 0) {
-    return escapeCell(v.compliance.slice(0, 3).join(', ') + (v.compliance.length > 3 ? ` +${v.compliance.length - 3}` : ''));
+    const shown = v.compliance.slice(0, 3).join(', ');
+    const extra = v.compliance.length > 3 ? ` +${v.compliance.length - 3}` : '';
+    return escapeCell(`${shown}${extra}`);
   }
   return v.hasComplianceSignal ? 'Trust Center' : '—';
 }
@@ -133,17 +215,25 @@ async function main() {
   const vendors = rawList
     .map(normalizeVendor)
     .filter((v) => v.slug && v.name)
-    .sort((a, b) => b.transparencyScore - a.transparencyScore || a.name.localeCompare(b.name));
+    .sort(
+      (a, b) =>
+        b.transparencyScore - a.transparencyScore ||
+        b.samplesCount - a.samplesCount ||
+        a.name.localeCompare(b.name)
+    );
 
   if (vendors.length === 0) {
-    throw new Error('Fetched data.json contained 0 valid vendor records. Aborting README update.');
+    throw new Error(
+      'Fetched data.json contained 0 valid vendor records. Aborting README update.'
+    );
   }
 
   const total = vendors.length;
-  const withSamples = vendors.filter((v) => v.samplesCount > 0).length;
+  const withSamples = vendors.filter((v) => v.hasSamples).length;
   const withCompliance = vendors.filter((v) => v.hasComplianceSignal).length;
   const withPublicPricing = vendors.filter((v) => v.hasPublicPricing).length;
   const withPaidPilots = vendors.filter((v) => v.offersPaidPilot).length;
+  const withOts = vendors.filter((v) => v.hasOtsCatalog).length;
   const archiveBuyers = vendors.filter((v) => v.buysCompanyData).length;
   const latestDate = getLatestCatalogDate(vendors);
 
@@ -171,18 +261,18 @@ async function main() {
     '|---|---:|---:|',
     `| Active Verified Vendors | **${total}** | 100% |`,
     `| No-NDA Public Samples | **${withSamples}** | ${pct(withSamples)} |`,
-    `| Security / Trust Disclosures | **${withCompliance}** | ${pct(withCompliance)} |`,
+    `| Compliance Certifications Disclosed | **${withCompliance}** | ${pct(withCompliance)} |`,
+    `| Off-the-Shelf (OTS) Catalog | **${withOts}** | ${pct(withOts)} |`,
+    `| Actively License Company Archives | **${archiveBuyers}** | ${pct(archiveBuyers)} |`,
     `| Paid Pilots Disclosed | **${withPaidPilots}** | ${pct(withPaidPilots)} |`,
     `| Public Pricing | **${withPublicPricing}** | ${pct(withPublicPricing)} |`,
-    `| Actively License Company Archives | **${archiveBuyers}** | ${pct(archiveBuyers)} |`,
     '',
     latestDate ? `_Latest verified catalog update: **${latestDate}**._` : '',
     '',
     '## Contents',
     '',
     ...CATEGORIES.filter((c) => (grouped.get(c.slug)?.length ?? 0) > 0).map(
-      (c) =>
-        `- [${c.name}](#${c.slug}) (${grouped.get(c.slug).length})`
+      (c) => `- [${c.name}](#${c.slug}) (${grouped.get(c.slug).length})`
     ),
     '- [Comparisons & Guides](#comparisons--guides)',
     '- [Machine-Readable Exports & Contributing](#machine-readable-exports--contributing)',
@@ -200,15 +290,18 @@ async function main() {
       `Browse full filterable profiles in [${cat.name} →](${SITE_URL}/categories/${cat.slug})`
     );
     lines.push('');
-    lines.push('| Vendor | Focus | Samples | Pricing | Paid Pilot | Compliance |');
+    lines.push(
+      '| Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |'
+    );
     lines.push('|---|---|---:|---|---|---|');
 
     for (const v of list) {
-      const vendorLink = `[**${escapeCell(v.name)}**](${SITE_URL}/vendors/${v.slug})`;
-      const samplesText = v.samplesCount > 0 ? `${v.samplesCount}` : '—';
+      const vendorLink = `[**${escapeCell(v.name)}**](${v.profileUrl})`;
+      const samplesText =
+        v.samplesCount > 0 ? `${v.samplesCount}` : v.hasSamples ? 'Yes' : '—';
       const pilotText = v.offersPaidPilot ? 'Yes' : 'Ask';
       lines.push(
-        `| ${vendorLink} | ${escapeCell(v.tagline)} | ${samplesText} | ${formatPricingCell(v)} | ${pilotText} | ${formatComplianceCell(v)} |`
+        `| ${vendorLink} | ${escapeCell(v.focus)} | ${samplesText} | ${formatPricingCell(v)} | ${pilotText} | ${formatComplianceCell(v)} |`
       );
     }
 
@@ -219,12 +312,17 @@ async function main() {
   if (otherList.length > 0) {
     lines.push('## Other Providers');
     lines.push('');
-    lines.push('| Vendor | Focus | Samples | Pricing | Paid Pilot | Compliance |');
+    lines.push(
+      '| Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |'
+    );
     lines.push('|---|---|---:|---|---|---|');
     for (const v of otherList) {
-      const vendorLink = `[**${escapeCell(v.name)}**](${SITE_URL}/vendors/${v.slug})`;
+      const vendorLink = `[**${escapeCell(v.name)}**](${v.profileUrl})`;
+      const samplesText =
+        v.samplesCount > 0 ? `${v.samplesCount}` : v.hasSamples ? 'Yes' : '—';
+      const pilotText = v.offersPaidPilot ? 'Yes' : 'Ask';
       lines.push(
-        `| ${vendorLink} | ${escapeCell(v.tagline)} | ${v.samplesCount > 0 ? v.samplesCount : '—'} | ${formatPricingCell(v)} | ${v.offersPaidPilot ? 'Yes' : 'Ask'} | ${formatComplianceCell(v)} |`
+        `| ${vendorLink} | ${escapeCell(v.focus)} | ${samplesText} | ${formatPricingCell(v)} | ${pilotText} | ${formatComplianceCell(v)} |`
       );
     }
     lines.push('');
@@ -232,19 +330,31 @@ async function main() {
 
   lines.push('## Comparisons & Guides');
   lines.push('');
-  lines.push(`- [Scale AI vs. Surge AI — Independent Breakdown](${SITE_URL}/compare/scale-ai-vs-surge-ai)`);
+  lines.push(
+    `- [Scale AI vs. Surge AI — Independent Breakdown](${SITE_URL}/compare/scale-ai-vs-surge-ai)`
+  );
   lines.push(`- [Side-by-Side Vendor Comparator](${SITE_URL}/compare)`);
-  lines.push(`- [Scale AI Alternatives (2026)](${SITE_URL}/guides/scale-ai-alternatives)`);
-  lines.push(`- [Off-the-Shelf AI Datasets Guide](${SITE_URL}/guides/off-the-shelf-ai-datasets)`);
+  lines.push(
+    `- [Scale AI Alternatives (2026)](${SITE_URL}/guides/scale-ai-alternatives)`
+  );
+  lines.push(
+    `- [Off-the-Shelf AI Datasets Guide](${SITE_URL}/guides/off-the-shelf-ai-datasets)`
+  );
   lines.push('');
   lines.push('## Machine-Readable Exports & Contributing');
   lines.push('');
-  lines.push(`- **Full interactive directory:** [${SITE_URL}/vendors](${SITE_URL}/vendors)`);
+  lines.push(
+    `- **Full interactive directory:** [${SITE_URL}/vendors](${SITE_URL}/vendors)`
+  );
   lines.push(`- **JSON export:** [${SITE_URL}/data.json](${SITE_URL}/data.json)`);
   lines.push(`- **CSV export:** [${SITE_URL}/data.csv](${SITE_URL}/data.csv)`);
   lines.push(`- **LLM index:** [${SITE_URL}/llms.txt](${SITE_URL}/llms.txt)`);
-  lines.push(`- **Request private buyer quotes:** [${SITE_URL}/request-quotes](${SITE_URL}/request-quotes)`);
-  lines.push(`- **License proprietary company archives:** [${SITE_URL}/sell-data](${SITE_URL}/sell-data)`);
+  lines.push(
+    `- **Request private buyer quotes:** [${SITE_URL}/request-quotes](${SITE_URL}/request-quotes)`
+  );
+  lines.push(
+    `- **License proprietary company archives:** [${SITE_URL}/sell-data](${SITE_URL}/sell-data)`
+  );
   lines.push('');
   lines.push(
     `Because \`README.md\` is auto-generated from our verified database, please submit new providers at [Submit a Vendor](${SITE_URL}/submit) or flag corrections via [Suggest an Edit](${SITE_URL}/suggest-edit) rather than editing \`README.md\` directly.`
