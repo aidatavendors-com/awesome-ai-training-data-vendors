@@ -1,6 +1,6 @@
 # Awesome AI Training Data Vendors
 
-> Source-verified, auto-synced index of **30 AI training data providers** maintained by **[AIDataVendors](https://www.aidatavendors.com)**.
+> Source-verified, auto-synced index of **34 AI training data providers** maintained by **[AIDataVendors](https://www.aidatavendors.com)**.
 
 This repository is generated automatically from our live open index ([`data.json`](https://www.aidatavendors.com/data.json) · [`data.csv`](https://www.aidatavendors.com/data.csv) · [`llms.txt`](https://www.aidatavendors.com/llms.txt)). Every vendor is evaluated against primary documentation for public pricing, No-NDA samples, paid pilots, and disclosed security compliance.
 
@@ -8,26 +8,26 @@ This repository is generated automatically from our live open index ([`data.json
 
 | Signal | Providers | Share |
 |---|---:|---:|
-| Active Verified Vendors | **30** | 100% |
-| No-NDA Public Samples | **20** | 67% |
-| Compliance Certifications Disclosed | **17** | 57% |
-| Off-the-Shelf (OTS) Catalog | **16** | 53% |
-| Actively License Company Archives | **8** | 27% |
-| Paid Pilots Disclosed | **2** | 7% |
-| Public Pricing | **2** | 7% |
+| Active Verified Vendors | **34** | 100% |
+| No-NDA Public Samples | **23** | 68% |
+| Compliance Certifications Disclosed | **19** | 56% |
+| Off-the-Shelf (OTS) Catalog | **17** | 50% |
+| Actively License Company Archives | **9** | 26% |
+| Paid Pilots Disclosed | **3** | 9% |
+| Public Pricing | **3** | 9% |
 
-_Latest verified catalog update: **2026-12-11**._
+_Latest verified catalog update: **2026-12-28**._
 
 ## Contents
 
-- [RLHF & Post-Training](#rlhf-post-training) (5)
+- [RLHF & Post-Training](#rlhf-post-training) (7)
 - [Physical AI & Robotics](#physical-ai-robotics) (3)
-- [RL Environments & Agents](#rl-environments) (3)
+- [RL Environments & Agents](#rl-environments) (4)
 - [3D Simulation, CAD & Spatial](#3d-simulation-spatial) (4)
 - [Healthcare, Bio & Science](#healthcare-bio-ai) (3)
 - [Enterprise & Licensed Data](#enterprise-licensed-data) (4)
 - [Evals, Audio & Creative](#evals-audio-creative) (3)
-- [Synthetic Data](#synthetic-data) (5)
+- [Synthetic Data](#synthetic-data) (6)
 - [Comparisons & Guides](#comparisons--guides)
 - [Machine-Readable Exports & Contributing](#machine-readable-exports--contributing)
 
@@ -39,6 +39,8 @@ Browse full filterable profiles in [RLHF & Post-Training →](https://www.aidata
 | Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |
 |---|---|---:|---|---|---|
 | [**Scale AI**](https://www.aidatavendors.com/vendors/scale-ai) | RLHF & Human Data, RL Environments, Evals & Benchmarks · Coding & SWE, Enterprise Workflows | 2 | Quote-only | Ask | SOC 2 Type II, ISO 27001, FedRAMP +1 |
+| [**Terac**](https://www.aidatavendors.com/vendors/terac) | RLHF & Human Data, Evals & Benchmarks, Data Annotation · Coding & SWE, Enterprise Workflows | 2 | Quote-only | Ask | SOC 2 Type II, GDPR |
+| [**Groundset Data (by VAT Remote)**](https://www.aidatavendors.com/vendors/groundset-data) | Data Annotation, RLHF & Human Data, Evals & Benchmarks · Audio, Speech & Creative, Cybersecurity & Safety | 1 | Quote-only | Yes | — |
 | [**Surge AI**](https://www.aidatavendors.com/vendors/surge-ai) | RLHF & Human Data, RL Environments, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | 1 | Quote-only | Yes | — |
 | [**Mercor**](https://www.aidatavendors.com/vendors/mercor) | RLHF & Human Data, RL Environments, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | — | Quote-only | Ask | SOC 2 Type II |
 | [**micro1**](https://www.aidatavendors.com/vendors/micro1) | RLHF & Human Data, RL Environments, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | — | Quote-only | Ask | SOC 2 Type I, ISO 27001 |
@@ -62,6 +64,7 @@ Browse full filterable profiles in [RL Environments & Agents →](https://www.ai
 
 | Vendor | Capabilities & Domains | Samples | Pricing | Paid Pilot | Compliance |
 |---|---|---:|---|---|---|
+| [**HUD**](https://www.aidatavendors.com/vendors/hud) | Off-the-Shelf Datasets, RL Environments, Evals & Benchmarks · Coding & SWE, Enterprise Workflows | 4 | Public (Pay-as-you-go ($10 min credits); Pro $50/mo; Enterprise custom) | Ask | SOC 2 Type I |
 | [**Abundant**](https://www.aidatavendors.com/vendors/abundant) | RL Environments, Evals & Benchmarks, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | 3 | Quote-only | Ask | SOC 2 (Pending) |
 | [**AfterQuery**](https://www.aidatavendors.com/vendors/afterquery) | RL Environments, RLHF & Human Data, Off-the-Shelf Datasets · Coding & SWE, Enterprise Workflows | 3 | Quote-only | Ask | SOC 2 Type II, ISO 27001 |
 | [**Arga Labs**](https://www.aidatavendors.com/vendors/arga-labs) | RL Environments, Evals & Benchmarks, Simulation & Synthetic · Enterprise Workflows, Coding & SWE | 2 | Quote-only | Ask | SOC 2 (Pending) |
@@ -124,6 +127,7 @@ Browse full filterable profiles in [Synthetic Data →](https://www.aidatavendor
 | [**DataCebo**](https://www.aidatavendors.com/vendors/datacebo) | Simulation & Synthetic, Evals & Benchmarks · Enterprise Workflows, Finance & Legal | 3 | Public (Community Free · Dev $500/user/mo + $1/1M cells) | Ask | — |
 | [**Betterdata**](https://www.aidatavendors.com/vendors/betterdata) | Simulation & Synthetic · Enterprise Workflows, Finance & Legal | 3 | Quote-only | Ask | — |
 | [**Syntho**](https://www.aidatavendors.com/vendors/syntho) | Simulation & Synthetic · Enterprise Workflows, Finance & Legal | — | Quote-only | Ask | GDPR |
+| [**Grafta (by Hyperlative)**](https://www.aidatavendors.com/vendors/grafta-by-hyperlative) | Simulation & Synthetic · Finance & Legal | — | Quote-only | Ask | — |
 
 ## Comparisons & Guides
 
